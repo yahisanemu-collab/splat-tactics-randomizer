@@ -1,0 +1,22 @@
+html,body{background:var(--bg);margin:0;min-height:100%;height:auto}
+html:has(#greenBack:checked){--bg:#00ff00}
+.pop-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 8px 0}
+.pop-controls label{display:flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:5px 8px;font-size:13px;cursor:pointer}
+#greenBack{margin:0;accent-color:var(--accent)}
+#popDraw{width:auto;min-height:36px;padding:6px 16px;margin-left:auto;font-size:14px}
+.pop-root{display:block;min-height:calc(100vh - 44px);padding:8px;max-width:none;width:100%;overflow-x:auto}
+.pop-root>.result-content{width:100%;max-width:none;gap:8px;margin:0}
+.pop-root>.layout-tall{max-width:420px;margin-inline:auto}
+.pop-root .team-card{padding:10px 14px 11px}
+.pop-root .team-card h2{font-size:clamp(20px,2.5vw,30px)}
+.pop-root .team-card p{font-size:clamp(13px,1.3vw,16px)}
+.pop-root .roles{gap:8px}
+.pop-root .role-card{padding:9px 12px 10px}
+.pop-root .role-name{font-size:clamp(12px,1.25vw,15px)}
+.pop-root .role-card h3{font-size:clamp(17px,1.9vw,24px)}
+.pop-root .role-card p{font-size:clamp(13px,1.25vw,15px)}
+.pop-root .layout-wide .team-card{padding:9px 11px 10px}
+.pop-root .layout-wide .team-card h2{font-size:clamp(19px,2vw,28px)}
+.pop-root .layout-wide .role-card{padding:8px 10px 9px}
+.pop-root .empty{width:100%;min-height:110px;max-width:1000px;margin:0 auto}
+@media(max-width:560px){.pop-root{padding:6px}.pop-root>.result-content,.pop-root .roles{gap:6px}.pop-root .team-card,.pop-root .role-card{padding:8px 10px}.pop-root .team-meta{gap:5px}}
