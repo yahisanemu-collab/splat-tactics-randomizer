@@ -69,8 +69,9 @@ function resultHTML(settled=false){
   const active=activeDraw();
   const item=active?DATA[state.mode].find(s=>s.id===active.id):null;
   if(!item)return '<div class="empty"><div><strong>作戦を抽選してください</strong><span>ルールと作戦タイプを選択して抽選できます。</span></div></div>';
-  const roles=active.order.map((roleIndex,i)=>{
-    const role=item.roles[roleIndex];
+  // 保存済みの order はメンバーごとの役割番号。役割順に当選メンバーを表示する。
+  const roles=item.roles.map((role,roleIndex)=>{
+    const i=active.order.indexOf(roleIndex);
     return '<article class="role-card"><div class="role-head">'+(state.names[i].trim()?'<span class="role-number">'+(i+1)+'</span>':'')+'<span class="role-name">'+esc(nameFor(i))+'</span></div><h3>'+esc(role.name)+'</h3><p>'+(rolling?'&nbsp;':esc(role.desc))+'</p></article>';
   }).join("");
   return '<div class="result-content layout-'+state.layout+(rolling?' rolling':settled?' settled':'')+'"><section class="team-card"><div class="team-meta"><span class="team-label">チーム作戦</span><span class="tag">'+esc(state.mode)+'</span><span class="tag tag-kind">'+esc(item.type)+'</span>'+(rolling?'<span class="roll-mark">抽選中</span>':'')+'</div><h2>'+esc(item.title)+'</h2><p>'+(rolling?'&nbsp;':esc(item.mission))+'</p></section><div class="roles">'+roles+'</div></div>';
