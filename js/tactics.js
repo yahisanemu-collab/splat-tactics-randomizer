@@ -1,5 +1,5 @@
 // 作戦データは同じディレクトリの tactics.csv から取得する。
-const TYPES=["すべて","戦術","ネタ","縛り","スペシャル指定","ブキ種指定"];
+const TYPES=["すべて","戦術","ネタ","縛り","ブキ指定"];
 const MODES=["ガチエリア","ガチヤグラ","ガチホコバトル","ガチアサリ","ナワバリバトル"];
 const CSV_COLUMNS=["id","rule","type","team_title","team_description",
   "role1","description1","role2","description2","role3","description3","role4","description4"];

@@ -1,4 +1,4 @@
-import { TYPES, MODES, fetchTactics } from "./tactics.js?v=2";
+import { TYPES, MODES, fetchTactics } from "./tactics.js?v=3";
 import { pickDraw, animateDraw } from "./draw.js";
 import { LAYOUTS, openPopout, syncPopout } from "./popout.js";
 
@@ -15,10 +15,10 @@ function load(){
     if(!saved||typeof saved!=="object")return;
     if(MODES.includes(saved.mode))state.mode=saved.mode;
     if(TYPES.includes(saved.filter))state.filter=saved.filter;
+    else if(["スペシャル指定","ブキ種指定"].includes(saved.filter))state.filter="ブキ指定";
     if(Object.keys(LAYOUTS).includes(saved.layout))state.layout=saved.layout;
     if(Array.isArray(saved.names))state.names=Array.from({length:4},(_,i)=>typeof saved.names[i]==="string"?saved.names[i].slice(0,24):"");
     const item=DATA[state.mode].find(t=>t.id===saved.draw?.id);
-    if(saved.filter==="ブキ指定")state.filter=item?.type==="スペシャル指定" ? item.type : "ブキ種指定";
     const order=saved.draw?.order;
     if(item&&Array.isArray(order)&&order.length===4&&[...order].sort().join(",")==="0,1,2,3")state.draw={id:item.id,order};
   }catch(_){}
