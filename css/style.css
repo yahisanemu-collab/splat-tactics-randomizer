@@ -80,3 +80,6 @@ h1{font-size:clamp(21px,2.7vw,31px);font-weight:800;letter-spacing:-.045em;margi
 @media(max-width:850px){main{padding:20px 20px 36px}.app-grid{grid-template-columns:1fr;gap:16px}.config{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}.config section+section{border-top:0;padding-top:0}.config .draw-area{grid-column:1/-1}.mode-list{grid-template-columns:1fr 1fr}.top .help{display:none}.result-area{padding:10px}}
 @media(max-width:540px){main{padding:14px 12px 28px}.top{margin-bottom:14px;padding-bottom:13px}.config{grid-template-columns:1fr;padding:16px;gap:17px}.config section+section{border-top:1px solid var(--line);padding-top:15px}.config .draw-area{grid-column:auto}.result-area{padding:8px}.result-toolbar{padding:10px;flex-wrap:wrap}.toolbar-actions{gap:7px}.layout-picker{gap:4px}.result-content{gap:7px}.roles{gap:7px}.role-card{padding:9px 10px}.team-card{padding:10px 12px}.empty{min-height:150px}.secondary{font-size:11px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.contact{text-align:center;padding:0 12px 24px;color:var(--muted);font-size:14px}
+.contact a{color:var(--accent);font-weight:700;text-underline-offset:3px}
+.contact a:hover,.contact a:focus-visible{color:var(--ink)}
